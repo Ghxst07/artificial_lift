@@ -1,0 +1,44 @@
+{
+ "holdout_wells": [
+  "T00",
+  "T06",
+  "T12",
+  "T18",
+  "T24"
+ ],
+ "macro_f1": 0.882,
+ "per_class": {
+  "broken_shaft": {
+   "precision": 0.498,
+   "recall": 0.879,
+   "f1-score": 0.636,
+   "support": 124.0
+  },
+  "gas_lock": {
+   "precision": 0.917,
+   "recall": 1.0,
+   "f1-score": 0.957,
+   "support": 88.0
+  },
+  "normal": {
+   "precision": 0.963,
+   "recall": 0.871,
+   "f1-score": 0.915,
+   "support": 893.0
+  },
+  "overheating": {
+   "precision": 1.0,
+   "recall": 0.882,
+   "f1-score": 0.937,
+   "support": 93.0
+  },
+  "pump_wear": {
+   "precision": 1.0,
+   "recall": 0.938,
+   "f1-score": 0.968,
+   "support": 113.0
+  }
+ },
+ "risk_auc_72h": 0.999,
+ "n_windows": 7866
+}

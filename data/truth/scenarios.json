@@ -1,0 +1,54 @@
+{
+ "W01": {
+  "scenario": "normal",
+  "pr_true_end": 2472.6
+ },
+ "W02": {
+  "scenario": "pump_wear",
+  "pr_true_end": 2797.4
+ },
+ "W03": {
+  "scenario": "gas_lock",
+  "pr_true_end": 2676.6
+ },
+ "W04": {
+  "scenario": "overheating",
+  "pr_true_end": 2658.5
+ },
+ "W05": {
+  "scenario": "full_pump",
+  "pr_true_end": 1642.1
+ },
+ "W06": {
+  "scenario": "fluid_pound",
+  "pr_true_end": 1815.8
+ },
+ "W07": {
+  "scenario": "travelling_valve_leak",
+  "pr_true_end": 1625.5
+ },
+ "W08": {
+  "scenario": "gas_interference",
+  "pr_true_end": 1899.9
+ },
+ "W09": {
+  "scenario": "stable",
+  "pr_true_end": 2574.9
+ },
+ "W10": {
+  "scenario": "heading",
+  "pr_true_end": 2937.9
+ },
+ "W11": {
+  "scenario": "elastomer_wear",
+  "pr_true_end": 1204.1
+ },
+ "W12": {
+  "scenario": "natural",
+  "pr_true_end": 2884.5
+ },
+ "W13": {
+  "scenario": "candidate",
+  "pr_true_end": 2621.2
+ }
+}

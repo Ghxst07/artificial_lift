@@ -1,0 +1,799 @@
+[
+ {
+  "name": "W01",
+  "fluid": {
+   "api": 34,
+   "gas_sg": 0.720298739364166,
+   "gor": 420,
+   "wc": 0.565,
+   "water_salinity": 5.24,
+   "t_res": 189.1,
+   "t_surf": 80.0,
+   "pb": 1982.3
+  },
+  "res": {
+   "pr": 2748.7,
+   "j": 1.821,
+   "k_md": 72.8,
+   "h_ft": 30.4,
+   "drive": "solution_gas",
+   "sand_ppm": 19.7,
+   "h2s_pct": 0.0,
+   "co2_pct": 2.7,
+   "pr_date": "2025-03-02"
+  },
+  "comp": {
+   "md": 7363.023586219633,
+   "tvd": 6817.614431684845,
+   "kickoff_md": 2200.0,
+   "tubing_id": 2.992,
+   "casing_id": 8.681,
+   "roughness": 0.0006,
+   "whp": 149.56290484817654,
+   "max_dls": 2.5,
+   "offshore": false
+  },
+  "econ": {
+   "oil_price": 75.0,
+   "royalty": 0.2,
+   "opex_var": 9.0,
+   "water_cost": 1.2,
+   "power_cost": 0.1,
+   "discount": 0.1,
+   "hurdle_npv": 0.0,
+   "years": 5,
+   "rig_cost": 150000.0,
+   "decline": 0.18
+  },
+  "lift": "esp",
+  "x": 2486.2,
+  "y": 1389.1,
+  "derived": {},
+  "design": {
+   "model": "AL-2500",
+   "stages": 209,
+   "freq": 60.0,
+   "motor_hp": 150,
+   "motor_volts": 2300.0,
+   "setting_md": 7063,
+   "gas_handling": "gas_handler",
+   "wear": 1.0
+  },
+  "install_date": "2025-01-01"
+ },
+ {
+  "name": "W02",
+  "fluid": {
+   "api": 33,
+   "gas_sg": 0.7897071501354305,
+   "gor": 450,
+   "wc": 0.73,
+   "water_salinity": 3.13,
+   "t_res": 192.1,
+   "t_surf": 80.0,
+   "pb": 2014.6
+  },
+  "res": {
+   "pr": 2820.9,
+   "j": 1.392,
+   "k_md": 55.7,
+   "h_ft": 45.9,
+   "drive": "solution_gas",
+   "sand_ppm": 8.3,
+   "h2s_pct": 0.0,
+   "co2_pct": 1.47,
+   "pr_date": "2026-08-24"
+  },
+  "comp": {
+   "md": 7569.867773856861,
+   "tvd": 7009.136827645241,
+   "kickoff_md": 2200.0,
+   "tubing_id": 2.992,
+   "casing_id": 8.681,
+   "roughness": 0.0006,
+   "whp": 160.621778904028,
+   "max_dls": 2.5,
+   "offshore": false
+  },
+  "econ": {
+   "oil_price": 75.0,
+   "royalty": 0.2,
+   "opex_var": 9.0,
+   "water_cost": 1.2,
+   "power_cost": 0.1,
+   "discount": 0.1,
+   "hurdle_npv": 0.0,
+   "years": 5,
+   "rig_cost": 150000.0,
+   "decline": 0.18
+  },
+  "lift": "esp",
+  "x": 2543.1,
+  "y": 4027.5,
+  "derived": {},
+  "design": {
+   "model": "AL-2500",
+   "stages": 166,
+   "freq": 60.0,
+   "motor_hp": 100,
+   "motor_volts": 2300.0,
+   "setting_md": 7270,
+   "gas_handling": "separator",
+   "wear": 1.0
+  },
+  "install_date": "2025-01-01"
+ },
+ {
+  "name": "W03",
+  "fluid": {
+   "api": 35,
+   "gas_sg": 0.7710397264630665,
+   "gor": 600,
+   "wc": 0.484,
+   "water_salinity": 4.54,
+   "t_res": 191.7,
+   "t_surf": 80.0,
+   "pb": 2466.9
+  },
+  "res": {
+   "pr": 2667.1,
+   "j": 1.24,
+   "k_md": 49.6,
+   "h_ft": 30.3,
+   "drive": "solution_gas",
+   "sand_ppm": 29.2,
+   "h2s_pct": 0.0,
+   "co2_pct": 1.1,
+   "pr_date": "2026-08-24"
+  },
+  "comp": {
+   "md": 7540.5051706284985,
+   "tvd": 6981.9492320634245,
+   "kickoff_md": 2200.0,
+   "tubing_id": 2.992,
+   "casing_id": 8.681,
+   "roughness": 0.0006,
+   "whp": 168.40450030638812,
+   "max_dls": 2.5,
+   "offshore": false
+  },
+  "econ": {
+   "oil_price": 75.0,
+   "royalty": 0.2,
+   "opex_var": 9.0,
+   "water_cost": 1.2,
+   "power_cost": 0.1,
+   "discount": 0.1,
+   "hurdle_npv": 0.0,
+   "years": 5,
+   "rig_cost": 150000.0,
+   "decline": 0.18
+  },
+  "lift": "esp",
+  "x": 1721.4,
+  "y": 960.9,
+  "derived": {},
+  "design": {
+   "model": "AL-1600",
+   "stages": 46,
+   "freq": 60.0,
+   "motor_hp": 30,
+   "motor_volts": 2300.0,
+   "setting_md": 7241,
+   "gas_handling": "separator",
+   "wear": 1.0
+  },
+  "install_date": "2025-01-01"
+ },
+ {
+  "name": "W04",
+  "fluid": {
+   "api": 31,
+   "gas_sg": 0.7729771790670763,
+   "gor": 380,
+   "wc": 0.721,
+   "water_salinity": 2.09,
+   "t_res": 197.4,
+   "t_surf": 80.0,
+   "pb": 1907.6
+  },
+  "res": {
+   "pr": 2688.9,
+   "j": 1.726,
+   "k_md": 69.1,
+   "h_ft": 54.6,
+   "drive": "solution_gas",
+   "sand_ppm": 57.0,
+   "h2s_pct": 0.0,
+   "co2_pct": 2.76,
+   "pr_date": "2026-08-24"
+  },
+  "comp": {
+   "md": 7924.420772166056,
+   "tvd": 7337.426640894496,
+   "kickoff_md": 2200.0,
+   "tubing_id": 2.992,
+   "casing_id": 8.681,
+   "roughness": 0.0006,
+   "whp": 189.92616209196035,
+   "max_dls": 2.5,
+   "offshore": false
+  },
+  "econ": {
+   "oil_price": 75.0,
+   "royalty": 0.2,
+   "opex_var": 9.0,
+   "water_cost": 1.2,
+   "power_cost": 0.1,
+   "discount": 0.1,
+   "hurdle_npv": 0.0,
+   "years": 5,
+   "rig_cost": 150000.0,
+   "decline": 0.18
+  },
+  "lift": "esp",
+  "x": 2071.0,
+  "y": 725.5,
+  "derived": {},
+  "design": {
+   "model": "AL-2500",
+   "stages": 319,
+   "freq": 60.0,
+   "motor_hp": 225,
+   "motor_volts": 2300.0,
+   "setting_md": 7624,
+   "gas_handling": "separator",
+   "wear": 1.0
+  },
+  "install_date": "2025-01-01"
+ },
+ {
+  "name": "W05",
+  "fluid": {
+   "api": 30,
+   "gas_sg": 0.7907245515357175,
+   "gor": 250,
+   "wc": 0.405,
+   "water_salinity": 4.39,
+   "t_res": 159.7,
+   "t_surf": 80.0,
+   "pb": 1249.0
+  },
+  "res": {
+   "pr": 1707.1,
+   "j": 0.443,
+   "k_md": 17.7,
+   "h_ft": 44.9,
+   "drive": "solution_gas",
+   "sand_ppm": 25.7,
+   "h2s_pct": 0.0,
+   "co2_pct": 1.53,
+   "pr_date": "2026-08-24"
+  },
+  "comp": {
+   "md": 4982.82352805474,
+   "tvd": 4982.82352805474,
+   "kickoff_md": 2200.0,
+   "tubing_id": 2.441,
+   "casing_id": 6.094,
+   "roughness": 0.0006,
+   "whp": 134.44419987591294,
+   "max_dls": 1.0,
+   "offshore": false
+  },
+  "econ": {
+   "oil_price": 75.0,
+   "royalty": 0.2,
+   "opex_var": 9.0,
+   "water_cost": 1.2,
+   "power_cost": 0.1,
+   "discount": 0.1,
+   "hurdle_npv": 0.0,
+   "years": 5,
+   "rig_cost": 150000.0,
+   "decline": 0.18
+  },
+  "lift": "srp",
+  "x": 2806.8,
+  "y": 940.0,
+  "derived": {},
+  "design": {
+   "unit": "C-912-427-168",
+   "stroke_in": 168,
+   "spm": 8,
+   "plunger_in": 2.25,
+   "rod_in": 1.0,
+   "pump_md": 4783,
+   "torque_rating": 912,
+   "structure_rating": 427
+  },
+  "install_date": "2025-01-01"
+ },
+ {
+  "name": "W06",
+  "fluid": {
+   "api": 29,
+   "gas_sg": 0.7801059935883942,
+   "gor": 280,
+   "wc": 0.418,
+   "water_salinity": 1.61,
+   "t_res": 163.2,
+   "t_surf": 80.0,
+   "pb": 1442.6
+  },
+  "res": {
+   "pr": 1869.3,
+   "j": 0.324,
+   "k_md": 13.0,
+   "h_ft": 38.0,
+   "drive": "solution_gas",
+   "sand_ppm": 6.7,
+   "h2s_pct": 0.0,
+   "co2_pct": 0.81,
+   "pr_date": "2026-08-24"
+  },
+  "comp": {
+   "md": 5197.102766438808,
+   "tvd": 5197.102766438808,
+   "kickoff_md": 2200.0,
+   "tubing_id": 2.441,
+   "casing_id": 6.094,
+   "roughness": 0.0006,
+   "whp": 145.773064782418,
+   "max_dls": 1.0,
+   "offshore": false
+  },
+  "econ": {
+   "oil_price": 75.0,
+   "royalty": 0.2,
+   "opex_var": 9.0,
+   "water_cost": 1.2,
+   "power_cost": 0.1,
+   "discount": 0.1,
+   "hurdle_npv": 0.0,
+   "years": 5,
+   "rig_cost": 150000.0,
+   "decline": 0.18
+  },
+  "lift": "srp",
+  "x": 1353.8,
+  "y": 467.5,
+  "derived": {},
+  "design": {
+   "unit": "C-640-365-144",
+   "stroke_in": 144,
+   "spm": 9,
+   "plunger_in": 2.0,
+   "rod_in": 1.0,
+   "pump_md": 4997,
+   "torque_rating": 640,
+   "structure_rating": 365
+  },
+  "install_date": "2025-01-01"
+ },
+ {
+  "name": "W07",
+  "fluid": {
+   "api": 31,
+   "gas_sg": 0.7672232785831772,
+   "gor": 300,
+   "wc": 0.502,
+   "water_salinity": 4.58,
+   "t_res": 158.3,
+   "t_surf": 80.0,
+   "pb": 1447.3
+  },
+  "res": {
+   "pr": 1746.5,
+   "j": 0.497,
+   "k_md": 19.9,
+   "h_ft": 37.4,
+   "drive": "solution_gas",
+   "sand_ppm": 33.6,
+   "h2s_pct": 0.0,
+   "co2_pct": 2.41,
+   "pr_date": "2026-02-25"
+  },
+  "comp": {
+   "md": 4892.008687088169,
+   "tvd": 4892.008687088169,
+   "kickoff_md": 2200.0,
+   "tubing_id": 2.441,
+   "casing_id": 6.094,
+   "roughness": 0.0006,
+   "whp": 147.53685335968208,
+   "max_dls": 1.0,
+   "offshore": false
+  },
+  "econ": {
+   "oil_price": 75.0,
+   "royalty": 0.2,
+   "opex_var": 9.0,
+   "water_cost": 1.2,
+   "power_cost": 0.1,
+   "discount": 0.1,
+   "hurdle_npv": 0.0,
+   "years": 5,
+   "rig_cost": 150000.0,
+   "decline": 0.18
+  },
+  "lift": "srp",
+  "x": 4555.5,
+  "y": 3194.1,
+  "derived": {},
+  "design": {
+   "unit": "C-912-427-168",
+   "stroke_in": 168,
+   "spm": 10,
+   "plunger_in": 2.0,
+   "rod_in": 1.0,
+   "pump_md": 4692,
+   "torque_rating": 912,
+   "structure_rating": 427
+  },
+  "install_date": "2025-01-01"
+ },
+ {
+  "name": "W08",
+  "fluid": {
+   "api": 35,
+   "gas_sg": 0.7309411241234065,
+   "gor": 650,
+   "wc": 0.348,
+   "water_salinity": 3.39,
+   "t_res": 164.4,
+   "t_surf": 80.0,
+   "pb": 2604.0
+  },
+  "res": {
+   "pr": 1926.5,
+   "j": 0.301,
+   "k_md": 12.0,
+   "h_ft": 53.5,
+   "drive": "solution_gas",
+   "sand_ppm": 5.8,
+   "h2s_pct": 0.0,
+   "co2_pct": 2.07,
+   "pr_date": "2026-08-24"
+  },
+  "comp": {
+   "md": 5275.958900151158,
+   "tvd": 5275.958900151158,
+   "kickoff_md": 2200.0,
+   "tubing_id": 2.441,
+   "casing_id": 6.094,
+   "roughness": 0.0006,
+   "whp": 184.8421464253796,
+   "max_dls": 1.0,
+   "offshore": false
+  },
+  "econ": {
+   "oil_price": 75.0,
+   "royalty": 0.2,
+   "opex_var": 9.0,
+   "water_cost": 1.2,
+   "power_cost": 0.1,
+   "discount": 0.1,
+   "hurdle_npv": 0.0,
+   "years": 5,
+   "rig_cost": 150000.0,
+   "decline": 0.18
+  },
+  "lift": "srp",
+  "x": 4300.4,
+  "y": 964.7,
+  "derived": {},
+  "design": {
+   "unit": "C-912-427-168",
+   "stroke_in": 134,
+   "spm": 9,
+   "plunger_in": 1.75,
+   "rod_in": 1.0,
+   "pump_md": 5076,
+   "torque_rating": 912,
+   "structure_rating": 427
+  },
+  "install_date": "2025-01-01"
+ },
+ {
+  "name": "W09",
+  "fluid": {
+   "api": 38,
+   "gas_sg": 0.7476849151289983,
+   "gor": 800,
+   "wc": 0.554,
+   "water_salinity": 5.77,
+   "t_res": 196.2,
+   "t_surf": 80.0,
+   "pb": 2980.5
+  },
+  "res": {
+   "pr": 2720.2,
+   "j": 1.216,
+   "k_md": 48.7,
+   "h_ft": 45.1,
+   "drive": "solution_gas",
+   "sand_ppm": 23.7,
+   "h2s_pct": 0.0,
+   "co2_pct": 1.18,
+   "pr_date": "2026-02-25"
+  },
+  "comp": {
+   "md": 7841.092080439246,
+   "tvd": 7260.270444851153,
+   "kickoff_md": 2200.0,
+   "tubing_id": 2.992,
+   "casing_id": 6.094,
+   "roughness": 0.0006,
+   "whp": 134.35248220537173,
+   "max_dls": 2.5,
+   "offshore": false
+  },
+  "econ": {
+   "oil_price": 75.0,
+   "royalty": 0.2,
+   "opex_var": 9.0,
+   "water_cost": 1.2,
+   "power_cost": 0.1,
+   "discount": 0.1,
+   "hurdle_npv": 0.0,
+   "years": 5,
+   "rig_cost": 150000.0,
+   "decline": 0.18
+  },
+  "lift": "gas_lift",
+  "x": 3789.3,
+  "y": 2557.2,
+  "derived": {},
+  "design": {
+   "injection_md": 7741,
+   "q_inj_mscf": 1156,
+   "p_inj_surface": 1200.0,
+   "port_in": 0.3125,
+   "valves": 7
+  },
+  "install_date": "2025-01-01"
+ },
+ {
+  "name": "W10",
+  "fluid": {
+   "api": 37,
+   "gas_sg": 0.7664522291082257,
+   "gor": 700,
+   "wc": 0.482,
+   "water_salinity": 3.42,
+   "t_res": 199.6,
+   "t_surf": 80.0,
+   "pb": 2706.7
+  },
+  "res": {
+   "pr": 3111.5,
+   "j": 1.06,
+   "k_md": 42.4,
+   "h_ft": 55.7,
+   "drive": "solution_gas",
+   "sand_ppm": 27.6,
+   "h2s_pct": 0.0,
+   "co2_pct": 2.81,
+   "pr_date": "2025-03-02"
+  },
+  "comp": {
+   "md": 7473.004858662714,
+   "tvd": 7473.004858662714,
+   "kickoff_md": 2200.0,
+   "tubing_id": 2.992,
+   "casing_id": 6.094,
+   "roughness": 0.0006,
+   "whp": 179.42139345720318,
+   "max_dls": 1.0,
+   "offshore": false
+  },
+  "econ": {
+   "oil_price": 75.0,
+   "royalty": 0.2,
+   "opex_var": 9.0,
+   "water_cost": 1.2,
+   "power_cost": 0.1,
+   "discount": 0.1,
+   "hurdle_npv": 0.0,
+   "years": 5,
+   "rig_cost": 150000.0,
+   "decline": 0.18
+  },
+  "lift": "gas_lift",
+  "x": 4489.0,
+  "y": 2255.7,
+  "derived": {},
+  "design": {
+   "injection_md": 6899,
+   "q_inj_mscf": 1497,
+   "p_inj_surface": 1200.0,
+   "port_in": 0.375,
+   "valves": 6
+  },
+  "install_date": "2025-01-01"
+ },
+ {
+  "name": "W11",
+  "fluid": {
+   "api": 19,
+   "gas_sg": 0.7741176959998874,
+   "gor": 80,
+   "wc": 0.468,
+   "water_salinity": 4.73,
+   "t_res": 137.3,
+   "t_surf": 80.0,
+   "pb": 634.3
+  },
+  "res": {
+   "pr": 1228.5,
+   "j": 1.092,
+   "k_md": 43.7,
+   "h_ft": 47.0,
+   "drive": "solution_gas",
+   "sand_ppm": 400,
+   "h2s_pct": 0.0,
+   "co2_pct": 2.93,
+   "pr_date": "2026-08-24"
+  },
+  "comp": {
+   "md": 3581.5094912152786,
+   "tvd": 3581.5094912152786,
+   "kickoff_md": 2200.0,
+   "tubing_id": 2.441,
+   "casing_id": 6.094,
+   "roughness": 0.0006,
+   "whp": 184.4831317809687,
+   "max_dls": 1.0,
+   "offshore": false
+  },
+  "econ": {
+   "oil_price": 75.0,
+   "royalty": 0.2,
+   "opex_var": 9.0,
+   "water_cost": 1.2,
+   "power_cost": 0.1,
+   "discount": 0.1,
+   "hurdle_npv": 0.0,
+   "years": 5,
+   "rig_cost": 150000.0,
+   "decline": 0.18
+  },
+  "lift": "pcp",
+  "x": 602.3,
+  "y": 2192.0,
+  "derived": {},
+  "design": {
+   "model": "PC-5.0-1500",
+   "rpm": 230,
+   "vol_eff": 0.921,
+   "torque_ftlb": 592,
+   "rod_in": 0.875,
+   "elastomer": "NBR",
+   "hp": 25.9,
+   "feasible": true,
+   "reasons": [],
+   "kwh_per_bbl": 0.548
+  },
+  "install_date": "2025-01-01"
+ },
+ {
+  "name": "W12",
+  "fluid": {
+   "api": 40,
+   "gas_sg": 0.7872135053726712,
+   "gor": 700,
+   "wc": 0.408,
+   "water_salinity": 2.01,
+   "t_res": 202.2,
+   "t_surf": 80.0,
+   "pb": 2439.1
+  },
+  "res": {
+   "pr": 2958.4,
+   "j": 1.543,
+   "k_md": 61.7,
+   "h_ft": 46.1,
+   "drive": "solution_gas",
+   "sand_ppm": 31.4,
+   "h2s_pct": 0.0,
+   "co2_pct": 1.99,
+   "pr_date": "2026-02-25"
+  },
+  "comp": {
+   "md": 7634.57103790369,
+   "tvd": 7634.57103790369,
+   "kickoff_md": 2200.0,
+   "tubing_id": 2.992,
+   "casing_id": 6.094,
+   "roughness": 0.0006,
+   "whp": 193.23715176991266,
+   "max_dls": 1.0,
+   "offshore": false
+  },
+  "econ": {
+   "oil_price": 75.0,
+   "royalty": 0.2,
+   "opex_var": 9.0,
+   "water_cost": 1.2,
+   "power_cost": 0.1,
+   "discount": 0.1,
+   "hurdle_npv": 0.0,
+   "years": 5,
+   "rig_cost": 150000.0,
+   "decline": 0.18
+  },
+  "lift": "none",
+  "x": 1763.8,
+  "y": 2052.4,
+  "derived": {},
+  "design": null,
+  "install_date": "2025-01-01"
+ },
+ {
+  "name": "W13",
+  "fluid": {
+   "api": 33,
+   "gas_sg": 0.75,
+   "gor": 380,
+   "wc": 0.423,
+   "water_salinity": 3.0,
+   "t_res": 190.0,
+   "t_surf": 80.0,
+   "pb": null
+  },
+  "res": {
+   "pr": 2645.2,
+   "j": 1.3,
+   "k_md": 55,
+   "h_ft": 38,
+   "drive": "solution_gas",
+   "sand_ppm": 30,
+   "h2s_pct": 0.0,
+   "co2_pct": 1.0,
+   "pr_date": "2026-08-24"
+  },
+  "comp": {
+   "md": 7350,
+   "tvd": 7000,
+   "kickoff_md": 2400,
+   "tubing_id": 2.441,
+   "casing_id": 6.094,
+   "roughness": 0.0006,
+   "whp": 160,
+   "max_dls": 3.0,
+   "offshore": false
+  },
+  "econ": {
+   "oil_price": 75.0,
+   "royalty": 0.2,
+   "opex_var": 9.0,
+   "water_cost": 1.2,
+   "power_cost": 0.1,
+   "discount": 0.1,
+   "hurdle_npv": 0.0,
+   "years": 5,
+   "rig_cost": 150000.0,
+   "decline": 0.18
+  },
+  "lift": "none",
+  "x": 2600.0,
+  "y": 2400.0,
+  "derived": {
+   "pb": {
+    "method": "Standing correlation (no lab PVT)",
+    "confidence": "medium"
+   },
+   "j": {
+    "method": "back-calculated from last test rate and flowing BHP",
+    "confidence": "low-medium"
+   },
+   "survey": {
+    "method": "J-profile assumed from offset W03",
+    "confidence": "low"
+   }
+  },
+  "design": null,
+  "install_date": "2025-01-01"
+ }
+]

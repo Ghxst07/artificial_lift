@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AL-Spine prototype</title>
+<style>
+.viz-root{color-scheme:light;--page:#f9f9f9;--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.10);
+ --series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--good:#0aac23;--warning:#fbb315;--serious:#f18a59;--critical:#dc3c3d;--accent:#1f3a5f}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--accent:#9fc2ea}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--accent:#9fc2ea}
+*{box-sizing:border-box}body{margin:0;font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.viz-root{background:var(--page);color:var(--text-primary);min-height:100vh}
+header{display:flex;gap:16px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--surface-1)}
+header h1{font-size:16px;margin:0;color:var(--accent)}header .sub{color:var(--text-secondary)}
+select,button,input{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:6px;padding:5px 9px}
+button{cursor:pointer}button.on{background:var(--accent);color:var(--surface-1)}
+.badge{font-size:11px;padding:2px 8px;border-radius:10px;border:1px solid var(--border);color:var(--text-secondary)}
+main{display:grid;grid-template-columns:minmax(380px,1.25fr) minmax(260px,.8fr) minmax(320px,1fr);gap:12px;padding:12px;height:calc(100vh - 54px)}
+.col{overflow:auto;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:12px}
+.card h3{margin:0 0 8px;font-size:13px}.card .note{color:var(--text-secondary);font-size:11px}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:4px 6px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}th{color:var(--text-secondary);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.st{display:inline-flex;gap:4px;align-items:center}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpi{border:1px solid var(--border);border-radius:8px;padding:6px 8px}.kpi b{display:block;font-size:16px}.kpi span{color:var(--text-secondary);font-size:11px}
+svg text{fill:var(--text-secondary);font-size:10px}
+.legend{display:flex;gap:12px;color:var(--text-secondary);font-size:11px;margin-top:4px}.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:4px}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:11px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;z-index:9}
+.alert{border-left:4px solid var(--serious);padding:6px 8px;margin-bottom:8px;background:var(--page);border-radius:4px}
+.alert.high{border-color:var(--critical)}.alert.watch{border-color:var(--warning)}
+.alert .m{font-weight:600}.alert .e{color:var(--text-secondary);font-size:11px;word-break:break-word}
+#chat{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.msg{padding:8px 10px;border-radius:8px;white-space:pre-wrap;word-break:break-word}.msg.u{background:var(--page);align-self:flex-end;max-width:90%}.msg.a{border:1px solid var(--border)}
+.msg .tools{color:var(--text-secondary);font-size:11px;margin-top:4px}
+.chatbox{display:flex;gap:6px}.chatbox input{flex:1}
+.quick{display:flex;flex-wrap:wrap;gap:4px}.quick button{font-size:11px;padding:3px 7px}
+.toggle{margin-left:auto;display:flex;gap:6px;align-items:center}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <h1>AL-Spine</h1><span class="sub">Artificial lift selection, design &amp; risk (prototype)</span>
+  <span class="badge">synthetic data · physics-generated with noise</span>
+  <div class="toggle">
+    <button id="m1b" class="on" onclick="setMode(1)">Module 1 · Selection</button>
+    <button id="m2b" onclick="setMode(2)">Module 2 · Risk &amp; Performance</button>
+    <select id="well"></select>
+    <button onclick="toggleTheme()" title="theme">◐</button>
+  </div>
+</header>
+<main>
+  <section class="col" id="left"></section>
+  <section class="col" id="mid"></section>
+  <section class="col">
+    <div class="card" style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:420px">
+      <h3>Agent <span class="note">Claude Code (headless) · tools = AL-Spine MCP server · numbers only from tools, with receipts</span></h3>
+      <div class="quick" id="quick"></div>
+      <div id="chat"></div>
+      <div class="chatbox"><input id="q" placeholder="Ask the agent…  e.g. compare gas lift vs ESP at 60% WC" onkeydown="if(event.key==='Enter')send()">
+        <select id="model"><option value="">default model</option><option>sonnet</option><option>haiku</option><option>opus</option></select>
+        <button onclick="send()">Ask</button></div>
+    </div>
+    <div class="card"><h3>Fleet risk <span class="note">ranked by oil at risk = oil rate × alert score</span></h3><div id="fleet">loading…</div></div>
+  </section>
+</main>
+<div class="tip" id="tip"></div>
+</div>
+<script>
+let MODE=1, SESSION=null, WELLS=[];
+const $=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(v).trim();
+const fmt=(v,d=0)=>v==null||isNaN(v)?'–':Number(v).toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:0});
+function toggleTheme(){const r=document.documentElement;const dark=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=dark?'light':'dark';render()}
+const tip=$('tip');function showTip(e,html){tip.innerHTML=html;tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px'}function hideTip(){tip.style.display='none'}
+
+// ---------- minimal SVG chart helpers (single y-axis, thin marks, hover) ----------
+function lineChart(el,{series,xlab,ylab,w=440,h=200,xs=null,cat=false,yfmt=1}){
+  const m={l:52,r:12,t:10,b:30},W=w-m.l-m.r,H=h-m.t-m.b;
+  const all=series.flatMap(s=>s.y.map((y,i)=>[s.x[i],y])).filter(p=>p[1]!=null&&p[0]!=null);
+  if(!all.length){el.innerHTML='<div class="note">no data</div>';return}
+  let xmin,xmax;if(cat){xmin=0;xmax=series[0].x.length-1}else{xmin=Math.min(...all.map(p=>p[0]));xmax=Math.max(...all.map(p=>p[0]))}
+  let ymin=Math.min(...all.map(p=>p[1])),ymax=Math.max(...all.map(p=>p[1]));const pad=(ymax-ymin)*0.08||1;ymin-=pad;ymax+=pad;
+  const X=v=>m.l+(v-xmin)/((xmax-xmin)||1)*W,Y=v=>m.t+H-(v-ymin)/((ymax-ymin)||1)*H;
+  let s=`<svg viewBox="0 0 ${w} ${h}" width="100%">`;
+  for(let i=0;i<=4;i++){const v=ymin+(ymax-ymin)*i/4;s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--grid')}"/><text x="${m.l-4}" y="${Y(v)+3}" text-anchor="end">${fmt(v,yfmt)}</text>`}
+  s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${m.t+H}" y2="${m.t+H}" stroke="${css('--axis')}"/>`;
+  const xt=cat?[0,Math.floor(xmax/2),xmax]:[0,1,2,3,4].map(i=>xmin+(xmax-xmin)*i/4);
+  xt.forEach(v=>s+=`<text x="${X(v)}" y="${h-14}" text-anchor="middle">${cat?series[0].x[v]:fmt(v,0)}</text>`);
+  s+=`<text x="${m.l+W/2}" y="${h-2}" text-anchor="middle">${xlab||''}</text><text transform="translate(10,${m.t+H/2}) rotate(-90)" text-anchor="middle">${ylab||''}</text>`;
+  series.forEach(sr=>{let d='',pen=false;sr.y.forEach((y,i)=>{if(y==null){pen=false;return}const xv=cat?i:sr.x[i];d+=(pen?'L':'M')+X(xv).toFixed(1)+','+Y(y).toFixed(1);pen=true});
+    s+=`<path d="${d}${sr.close?'Z':''}" fill="none" stroke="${sr.color}" stroke-width="2" stroke-linejoin="round" ${sr.dash?'stroke-dasharray="4 3"':''}/>`;
+    (sr.marks||[]).forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="${sr.color}" stroke="${css('--surface-1')}" stroke-width="2"/>`)});
+  s+=`<line id="xh" y1="${m.t}" y2="${m.t+H}" stroke="${css('--axis')}" style="display:none"/><rect x="${m.l}" y="${m.t}" width="${W}" height="${H}" fill="transparent" class="hit"/></svg>`;
+  el.innerHTML=s+(series.length>1?`<div class="legend">${series.map(x=>`<span><i style="background:${x.color}"></i>${x.name}</span>`).join('')}</div>`:'');
+  const svg=el.querySelector('svg'),hit=svg.querySelector('.hit'),xh=svg.querySelector('#xh');
+  hit.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect();const px=(e.clientX-r.left)*w/r.width;const xv=xmin+(px-m.l)/W*(xmax-xmin);
+    let rows=series.map(sr=>{let bi=0,bd=1e18;sr.x.forEach((x,i)=>{const d=Math.abs((cat?i:x)-xv);if(d<bd&&sr.y[i]!=null){bd=d;bi=i}});return {sr,i:bi}});
+    const xr=cat?series[0].x[rows[0].i]:fmt(rows[0].sr.x[rows[0].i],1);xh.setAttribute('x1',X(cat?rows[0].i:rows[0].sr.x[rows[0].i]));xh.setAttribute('x2',xh.getAttribute('x1'));xh.style.display='';
+    showTip(e,`<b>${xlab||'x'}: ${xr}</b><br>`+rows.map(r=>`<span class="dot" style="background:${r.sr.color}"></span> ${r.sr.name}: ${fmt(r.sr.y[r.i],2)}`).join('<br>'))});
+  hit.addEventListener('mouseleave',()=>{hideTip();xh.style.display='none'});
+}
+function rangeBars(el,rows,{unit='$',w=440}={}){ // P10-P90 bar with P50 tick, one row per method
+  const h=26*rows.length+28,m={l:120,r:14,t:6,b:22},W=w-m.l-m.r;
+  const lo=Math.min(0,...rows.map(r=>r.p10)),hi=Math.max(...rows.map(r=>r.p90));const X=v=>m.l+(v-lo)/((hi-lo)||1)*W;
+  let s=`<svg viewBox="0 0 ${w} ${h}" width="100%">`;[0,1,2,3,4].forEach(i=>{const v=lo+(hi-lo)*i/4;s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${h-m.b}" stroke="${css('--grid')}"/><text x="${X(v)}" y="${h-8}" text-anchor="middle">${fmt(v/1e6,1)}M</text>`});
+  rows.forEach((r,i)=>{const y=m.t+i*26+6;s+=`<text x="${m.l-6}" y="${y+10}" text-anchor="end">${r.name}</text><g class="rb" data-i="${i}"><rect x="${X(r.p10)}" y="${y}" width="${Math.max(X(r.p90)-X(r.p10),2)}" height="14" rx="4" fill="${css('--series-1')}" opacity=".35"/><rect x="${X(r.p50)-1.5}" y="${y-2}" width="3" height="18" rx="1.5" fill="${css('--series-1')}"/><rect x="${m.l}" y="${y-4}" width="${W}" height="22" fill="transparent"/></g>`});
+  el.innerHTML=s+'</svg>';el.querySelectorAll('.rb').forEach(g=>{const r=rows[g.dataset.i];g.addEventListener('mousemove',e=>showTip(e,`<b>${r.name}</b><br>P10 ${unit}${fmt(r.p10)}<br>P50 ${unit}${fmt(r.p50)}<br>P90 ${unit}${fmt(r.p90)}`));g.addEventListener('mouseleave',hideTip)});
+}
+function tornado(el,bars,base,w=440){
+  const h=22*bars.length+26,m={l:90,r:14,t:4,b:22},W=w-m.l-m.r;const lo=Math.min(...bars.map(b=>Math.min(b.npv_at_p10,b.npv_at_p90)),base),hi=Math.max(...bars.map(b=>Math.max(b.npv_at_p10,b.npv_at_p90)),base);
+  const X=v=>m.l+(v-lo)/((hi-lo)||1)*W;let s=`<svg viewBox="0 0 ${w} ${h}" width="100%">`;
+  bars.forEach((b,i)=>{const y=m.t+i*22+4;const a=X(b.npv_at_p10),c=X(b.npv_at_p90),bx=X(base);
+    s+=`<text x="${m.l-6}" y="${y+10}" text-anchor="end">${b.input}</text><g class="tb" data-i="${i}"><rect x="${Math.min(a,bx)}" y="${y}" width="${Math.max(Math.abs(a-bx),1)}" height="12" rx="3" fill="${css('--series-2')}"/><rect x="${Math.min(c,bx)+1}" y="${y}" width="${Math.max(Math.abs(c-bx)-1,1)}" height="12" rx="3" fill="${css('--series-1')}"/><rect x="${m.l}" y="${y-4}" width="${W}" height="20" fill="transparent"/></g>`});
+  s+=`<line x1="${X(base)}" x2="${X(base)}" y1="0" y2="${h-m.b}" stroke="${css('--axis')}"/><text x="${X(base)}" y="${h-8}" text-anchor="middle">base ${fmt(base/1e6,1)}M</text></svg>`;
+  el.innerHTML=s+`<div class="legend"><span><i style="background:${css('--series-2')}"></i>input at P10</span><span><i style="background:${css('--series-1')}"></i>input at P90</span></div>`;
+  el.querySelectorAll('.tb').forEach(g=>{const b=bars[g.dataset.i];g.addEventListener('mousemove',e=>showTip(e,`<b>${b.input}</b><br>P10 value ${fmt(b.p10_value,3)} → NPV $${fmt(b.npv_at_p10)}<br>P90 value ${fmt(b.p90_value,3)} → NPV $${fmt(b.npv_at_p90)}`));g.addEventListener('mouseleave',hideTip)});
+}
+const STATUS={high:['--critical','▲ high'],medium:['--serious','◆ medium'],watch:['--warning','● watch'],ok:['--good','✓ ok']};
+const stat=l=>{const s=STATUS[l]||STATUS.ok;return `<span class="st"><span class="dot" style="background:${css(s[0])}"></span>${s[1]}</span>`};
+
+// ---------- well schematic (illustrative; parametric from completion + design) ----------
+function schematic(el,well,hl){
+  const c=well.completion,d=well.installed_design||{},md=c.md,h=400,w=300,Y=v=>24+v/md*(h-60);
+  const lift=well.lift,pumpMd=d.setting_md||d.pump_md||null,hi=k=>hl===k?css('--critical'):null,ink=css('--text-secondary');
+  const L=(y,t)=>`<line x1="122" x2="150" y1="${y}" y2="${y}" stroke="${css('--axis')}"/><text x="154" y="${y+3}">${t}</text>`;
+  let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-height:400px;display:block;margin:auto">`;
+  s+=`<text x="70" y="12" text-anchor="middle">wellhead · WHP ${fmt(c.whp)} psia</text>`;
+  s+=`<rect x="40" y="${Y(0)}" width="60" height="${Y(md)-Y(0)}" fill="none" stroke="${css('--axis')}" stroke-width="3"/>`;
+  const tubBot=pumpMd||d.injection_md||md-200;
+  s+=`<rect x="60" y="${Y(0)}" width="20" height="${Y(tubBot)-Y(0)}" fill="none" stroke="${hi('tubing')||ink}" stroke-width="2"/>`;
+  if(lift==='srp'||lift==='pcp')s+=`<line x1="70" x2="70" y1="${Y(0)}" y2="${Y(pumpMd)}" stroke="${hi('rods')||css('--series-2')}" stroke-width="2"/>`;
+  if(c.kickoff_md)s+=L(Y(c.kickoff_md),`KOP ${fmt(c.kickoff_md)} ft`);
+  if(d.injection_md){s+=`<circle cx="70" cy="${Y(d.injection_md)}" r="6" fill="${hi('gas_lift_valve')||css('--series-2')}"/>`+L(Y(d.injection_md),`operating valve ${fmt(d.injection_md)} ft`)}
+  if(pumpMd){s+=`<rect x="58" y="${Y(pumpMd)-14}" width="24" height="14" rx="4" fill="${hi('pump')||hi('intake')||css('--series-1')}"/>`+L(Y(pumpMd)-7,`${lift.toUpperCase()} pump${lift==='esp'?' + motor':''} ${fmt(pumpMd)} ft`);
+    if(lift==='esp')s+=`<rect x="58" y="${Y(pumpMd)+2}" width="24" height="12" rx="4" fill="${hi('motor')||css('--series-3')}"/>`}
+  s+=`<rect x="36" y="${Y(md)-8}" width="68" height="8" fill="${css('--grid')}"/>`+L(Y(md)-4,`perfs ${fmt(md)} ft MD`);
+  s+=`<text x="4" y="${h-4}">schematic · illustrative, not to scale laterally</text></svg>`;
+  el.innerHTML=s;
+}
+const card=(t,body,note='')=>`<div class="card"><h3>${t} ${note?`<span class="note">${note}</span>`:''}</h3>${body}</div>`;
+const rc=r=>r?`<span class="note">receipt ${r}</span>`:'';
+
+// ---------- data loading ----------
+let LAST={};
+async function j(u,o){const r=await fetch(u,o);if(!r.ok)throw new Error(await r.text());return r.json()}
+async function init(){const w=await j('/api/wells');WELLS=w.wells;$('well').innerHTML=WELLS.map(x=>`<option value="${x.well}">${x.well} · ${x.lift}</option>`).join('');$('well').value='W13';$('well').onchange=()=>{load();quick()};load();loadFleet();quick()}
+function setMode(m){MODE=m;$('m1b').classList.toggle('on',m===1);$('m2b').classList.toggle('on',m===2);
+  const w=WELLS.find(x=>x.well===$('well').value);if(m===1&&w&&w.lift!=='none')$('well').value='W13';if(m===2&&w&&w.lift==='none')$('well').value='W02';load();quick()}
+async function load(){$('left').innerHTML='<div class="card">running engine…</div>';$('mid').innerHTML='';
+  const w=$('well').value;try{LAST=MODE===1?await j('/api/m1/'+w):await j('/api/m2/'+w);render()}catch(e){$('left').innerHTML=`<div class="card">error: ${e.message}</div>`}}
+async function loadFleet(){const f=await j('/api/fleet');$('fleet').innerHTML=`<table><tr><th>Well</th><th>Lift</th><th>Status</th><th>Mechanism</th><th class="num">Oil at risk bpd</th><th class="num">P(fail 72h)</th></tr>${f.wells.map(r=>`<tr style="cursor:pointer" onclick="$('well').value='${r.well}';setMode(${r.lift==='none'?1:2})"><td>${r.well}</td><td>${r.lift}</td><td>${stat(r.level)}</td><td>${r.top_mechanism||'–'}</td><td class="num">${fmt(r.oil_at_risk_bpd)}</td><td class="num">${r.p_fail_72h==null?'–':(r.p_fail_72h*100).toFixed(1)+'%'}</td></tr>`).join('')}</table>${rc(f.receipt)}`}
+function render(){MODE===1?renderM1():renderM2()}
+
+function renderM1(){const d=LAST;if(!d.need)return;const n=d.need,mc=d.mc;
+  const ipr=n.curves.ipr,vlp=n.curves.vlp;const L=$('left');
+  const der=d.derived.inputs.filter(x=>x.status==='derived');
+  L.innerHTML=card('Well & data',`<div class="kpis"><div class="kpi"><b>${fmt(d.well.reservoir.pr)}</b><span>Pr psia</span></div><div class="kpi"><b>${fmt(d.well.reservoir.j,2)}</b><span>PI bpd/psi</span></div><div class="kpi"><b>${fmt(d.well.fluid.wc*100,0)}%</b><span>water cut</span></div></div><div class="note" style="margin-top:6px">${der.length} derived inputs: ${der.map(x=>`${x.input} (${x.confidence})`).join(', ')}</div>`,rc(d.derived.receipt))
+   +card('Nodal: IPR vs VLP',`<div id="c_nodal"></div><div class="note">${n.natural.flowing?`flows naturally at ${fmt(n.natural.q)} bpd`:'no intersection → lift technically required'} · target pwf ${fmt(n.target_pwf)} psia → ${fmt(n.target_rate)} bpd</div>`,rc(n.receipt))
+   +card('Screening (6 lifts)',`<table><tr><th>Method</th><th>Status</th><th>Reason</th></tr>${Object.entries(d.screen.results).map(([k,v])=>{const f=d.screen.design_feasibility[k];const ok=v.pass&&f.feasible;return `<tr><td>${v.label}</td><td>${stat(ok?'ok':'high').replace('▲ high','✕ fail').replace('✓ ok','✓ pass')}</td><td class="note">${[...v.reasons,(!f.feasible&&f.note)?f.note:''].filter(Boolean).join('; ').slice(0,140)}</td></tr>`}).join('')}</table>`,rc(d.screen.receipt))
+   +card('Ranking (AHP + TOPSIS, Monte Carlo)',`<div><b>${mc.decision||''}</b> · ${mc.rank_stability||''}</div><table><tr><th>#</th><th>Method</th><th class="num">TOPSIS</th><th class="num">Rank-1</th><th class="num">P(NPV&gt;hurdle)</th><th class="num">P50 Δoil bopd</th></tr>${(mc.ranking||[]).map((m,i)=>{const r=mc.methods[m];return `<tr><td>${i+1}</td><td>${r.label}</td><td class="num">${r.topsis_mean}</td><td class="num">${fmt(r.rank1_share*100)}%</td><td class="num">${fmt(r.p_npv_gt_hurdle*100)}%</td><td class="num">${fmt(r.incremental_oil.p50)}</td></tr>`}).join('')}</table><div class="note">AHP CR ${mc.ahp.consistency_ratio} · N=${mc.n_samples} LHS samples · converged ${mc.converged}</div>`,rc(mc.receipt))
+   +card('NPV P10–P90 by method',`<div id="c_npv"></div><div class="note">bar = P10–P90, tick = P50 (USD, 5 yr, incremental over natural flow)</div>`)
+   +(d.sens?card(`Sensitivity: ${d.sens.method_evaluated}`,`<div id="c_tor"></div><div class="note">Sobol total-effect: ${Object.entries(d.sens.sobol.ST).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,v])=>`${k} ${v}`).join(' · ')}</div>`,rc(d.sens.receipt)):'');
+  lineChart($('c_nodal'),{series:[{name:'IPR',x:ipr.q,y:ipr.pwf,color:css('--series-1')},{name:'VLP (Beggs-Brill)',x:vlp.q,y:vlp.pwf,color:css('--series-2')}],xlab:'liquid rate, bpd',ylab:'pwf, psia',yfmt:0});
+  if(mc.ranking)rangeBars($('c_npv'),mc.ranking.map(m=>({name:mc.methods[m].label,...mc.methods[m].npv})));
+  if(d.sens)tornado($('c_tor'),d.sens.tornado.bars.slice(0,6),d.sens.tornado.base_npv);
+  const M=$('mid');const des=d.design||{};M.innerHTML=card('Well model',`<div id="schem"></div>`)+card(`Design sheet: ${mc.ranking?mc.ranking[0]:''}`,`<pre style="white-space:pre-wrap;font-size:11px;margin:0">${JSON.stringify(des.design||{},null,1)}</pre>${des.operating_point?`<div class="note">operating point ${fmt(des.operating_point.q)} bpd · ${fmt(des.operating_point.efficiency*100)}% eff · intake ${fmt(des.operating_point.p_intake)} psia · in ROR ${des.operating_point.in_ror}</div>`:''}`,rc(des.receipt));
+  const wd={...d.well,installed_design:des.design||{},lift:mc.ranking?mc.ranking[0]:'none'};schematic($('schem'),wd);
+}
+function renderM2(){const d=LAST;if(!d.diag)return;const g=d.diag,k=g.kpis,L=$('left');
+  const kp=Object.entries(k).filter(([a,b])=>typeof b==='number').slice(0,9);
+  L.innerHTML=card(`Live metrics · ${g.lift.toUpperCase()}`,`<div class="kpis">${kp.map(([a,b])=>`<div class="kpi"><b>${fmt(b,b<10?2:0)}</b><span>${a.replace(/_/g,' ')}</span></div>`).join('')}</div><div class="note" style="margin-top:6px">as of ${g.as_of} · data quality ${g.data_quality}</div>`,rc(g.receipt))
+   +(g.latest_card?card('Dynamometer card',`<div id="c_card"></div><div class="note">ML: ${g.kpis.card_class} (${g.kpis.class_confidence}) · fillage ${g.kpis.fillage} · ${g.latest_card.method}</div>`):'')
+   +card('Trends (last 30 days)',`<div id="c_tr"></div>`)
+   +(g.ml&&g.ml.fault_proba?card('ML: fault probabilities',`<table>${Object.entries(g.ml.fault_proba).sort((a,b)=>b[1]-a[1]).map(([a,b])=>`<tr><td>${a}</td><td class="num">${fmt(b*100,1)}%</td></tr>`).join('')}</table><div class="note">anomaly score ${g.ml.anomaly_score} · P(fail 72h) ${g.ml.p_fail_72h} [${g.ml.p_fail_72h_interval}] · Weibull prior ${g.ml.weibull_prior_72h}</div>`):'');
+  if(g.latest_card){const s=g.latest_card.surface,dh=g.latest_card.downhole;lineChart($('c_card'),{series:[{name:'surface',x:s.position_in,y:s.load_lbf,color:css('--series-1'),close:true},{name:'downhole (Gibbs inverse)',x:dh.position_in,y:dh.load_lbf,color:css('--series-2'),close:true}],xlab:'position, in',ylab:'load, lbf',yfmt:0})}
+  const S=d.series,tags=Object.keys(S).filter(x=>x!=='t');$('c_tr').innerHTML=tags.map(t=>`<div style="font-weight:600;font-size:12px">${t.replace(/_/g,' ')}</div><div id="tr_${t}"></div>`).join('');
+  tags.forEach(t=>lineChart($('tr_'+t),{series:[{name:t,x:S.t,y:S[t],color:css('--series-1')}],cat:true,h:120,yfmt:t==='vibration'||t==='wc'?3:0}));
+  const M=$('mid');const top=g.active_alerts[0];
+  M.innerHTML=card('Well model',`<div id="schem"></div><div class="note">${top?`highlight: ${top.component} (${top.mechanism}, inferred)`:'no active alert'}</div>`)
+   +card('Alerts',g.alerts.length?g.alerts.map(a=>`<div class="alert ${a.level}"><div class="m">${stat(a.level)} ${a.mechanism.replace(/_/g,' ')} · score ${a.score}</div><div>${a.action}</div><div class="e">${Object.entries(a.evidence).filter(([x,y])=>y!=null).map(([x,y])=>`${x}=${y}`).join(' · ')}</div><div class="note">severity ${a.severity} × confidence ${a.confidence} × coverage ${a.coverage} · ${a.source} · ${a.receipt}</div></div>`).join(''):'<div class="note">no alerts</div>')
+   +card('Hazard watch',g.hazards.map(h=>`<div>${h.hazard}: <span class="note">${h.status}</span></div>`).join(''));
+  schematic($('schem'),d.well,top?top.component:null);
+}
+
+// ---------- agent chat ----------
+function quick(){const w=$('well').value;const qs=MODE===1?[`Does ${w} need artificial lift, and which method do you recommend?`,`Compare gas lift vs ESP for ${w} at 60% water cut`,`What single input would change the recommendation for ${w}?`,`Run an offset analysis for ${w}`]
+ :[`What is wrong with ${w} and what should we do?`,({esp:`What happens to ${w} if we set the ESP to 55 Hz?`,srp:`What if ${w} runs at 6 SPM instead?`,gas_lift:`How should we allocate 3000 Mscf/d of lift gas across the gas-lift wells?`,pcp:`How fast is ${w}'s elastomer wearing and when should we intervene?`}[(WELLS.find(x=>x.well===w)||{}).lift]||`Forecast ${w}'s decline for the next year`),`Which wells have the highest oil at risk?`,`Show the trend of ${w}'s key signals and explain them`];
+ $('quick').innerHTML=qs.map(q=>`<button onclick="$('q').value=this.textContent;send()">${q}</button>`).join('')}
+async function send(){const q=$('q').value.trim();if(!q)return;$('q').value='';const c=$('chat');c.innerHTML+=`<div class="msg u">${q}</div>`;const pend=document.createElement('div');pend.className='msg a';pend.textContent='thinking… (Claude Code headless calling AL-Spine tools)';c.appendChild(pend);c.scrollTop=1e9;
+  try{const r=await j('/api/agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:q,session_id:SESSION,model:$('model').value||null})});
+    SESSION=r.session_id||SESSION;pend.innerHTML='';pend.textContent=r.error&&!r.answer?('agent error: '+r.error):r.answer;
+    const t=document.createElement('div');t.className='tools';t.textContent=`tools: ${r.tool_calls.map(x=>x.tool).join(', ')||'none'} · receipts: ${r.receipts_cited.join(', ')||'none'}${r.cost_usd?` · $${r.cost_usd.toFixed(4)}`:''}`;pend.appendChild(t)}
+  catch(e){pend.textContent='error: '+e.message}c.scrollTop=1e9}
+init();
+</script>
+</body>
+</html>

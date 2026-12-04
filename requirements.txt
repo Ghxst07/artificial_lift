@@ -1,0 +1,9 @@
+numpy>=2.0
+scipy>=1.13
+pandas>=2.2
+scikit-learn>=1.5
+joblib>=1.4
+mcp>=1.9
+fastapi>=0.110
+uvicorn>=0.29
+pytest>=8.0

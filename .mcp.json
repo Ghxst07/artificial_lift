@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "alspine": {
+      "command": "python",
+      "args": ["-m", "alspine.mcp_server"],
+      "env": {"PYTHONPATH": "."}
+    }
+  }
+}

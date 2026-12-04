@@ -1,0 +1,16 @@
+{
+ "macro_f1": 0.946,
+ "recall": {
+  "fluid_pound": 0.9,
+  "full_pump": 0.9,
+  "gas_interference": 0.933,
+  "gas_lock": 1.0,
+  "pump_tagging": 0.833,
+  "rod_part": 1.0,
+  "standing_valve_leak": 1.0,
+  "travelling_valve_leak": 1.0
+ },
+ "n_train": 720,
+ "n_test": 240,
+ "target_macro_f1": 0.9
+}
