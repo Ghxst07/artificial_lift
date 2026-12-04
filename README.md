@@ -26,6 +26,12 @@ All field data is **synthetic**. It is generated from differential equations and
      synthetic generator (ODEs + correlations + noise) → data/
 ```
 
+## Screenshots
+
+| Module 1 (W13 candidate) | Module 2 (W10 gas lift) | Module 2 (W06 rod pump) |
+|---|---|---|
+| ![](docs/m1.png) | ![](docs/m2gl.png) | ![](docs/m2srp.png) |
+
 ## Quick start
 
 ```bash
