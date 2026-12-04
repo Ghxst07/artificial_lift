@@ -1,12 +1,9 @@
 {
   "mcpServers": {
-    "alspine": {
+    "artificial_lift": {
       "command": "python",
-      "args": ["-m", "alspine.mcp_server"],
-      "env": {"PYTHONPATH": "."},
-      "trust": true,
-      "timeout": 600000
+      "args": ["mcp_server.py"],
+      "trust": true
     }
-  },
-  "tools": {"core": []}
+  }
 }
