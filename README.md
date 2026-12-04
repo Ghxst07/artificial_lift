@@ -9,7 +9,7 @@ It has three parts:
 
 1. A physics, analytics and ML **engine** in Python (`alspine/`).
 2. The engine exposed as an **MCP server** with 27 tools (`alspine/mcp_server.py`).
-3. A **headless Claude Code agent** that answers engineering questions by calling those tools (`alspine/agent.py`).
+3. A **headless agent** that answers engineering questions by calling those tools (`alspine/agent.py`). It can run on Claude Code, the Gemini CLI or the Antigravity CLI.
 
 A local web UI (`alspine/webapp.py` + `web/index.html`) puts it all on one screen.
 
@@ -17,7 +17,7 @@ All field data is **synthetic**. It is generated from differential equations and
 
 ```
            ┌──────────────── web UI (FastAPI + vanilla JS/SVG) ────────────────┐
- question ─►  /api/agent ──► claude -p (headless) ──stdio MCP──► alspine.mcp_server
+ question ─►  /api/agent ──► claude | gemini | agy -p ──stdio MCP──► alspine.mcp_server
            │  /api/m1, /api/m2, /api/fleet ───────────────┐            │
            └──────────────────────────────────────────────▼────────────▼──────┘
                                                  alspine.tools  (every result → receipt R-xxxxxx)
@@ -46,7 +46,7 @@ python -m alspine.ml.esp_models               # ESP fault / anomaly / 72 h risk 
 pytest -q tests/test_engine.py                # 13 validation tests
 python tests/mcp_smoke.py                     # starts the MCP server over stdio and calls tools
 
-# 3. agent (needs the `claude` CLI logged in)
+# 3. agent (needs the chosen CLI installed and signed in; see Agent backends)
 python -m alspine.agent "Does W13 need artificial lift, and which method do you recommend?"
 python -m alspine.agent --model sonnet "What is wrong with W04 and what should we do?"
 python -m alspine.agent --resume <session_id> "and at 60% water cut?"
@@ -59,24 +59,42 @@ uvicorn alspine.webapp:app --port 8000        # http://localhost:8000
 The MCP server can also be used from any MCP client, including interactive Claude Code in this folder, through `.mcp.json`:
 `{"mcpServers": {"alspine": {"command": "python", "args": ["-m", "alspine.mcp_server"]}}}`.
 
-## Agent
+## Agent backends: Claude Code, Gemini CLI, Antigravity CLI
 
-`alspine/agent.py` runs Claude Code headless with this command line:
+`alspine/agent.py` drives any of three headless coding-agent CLIs against the **same MCP server and the same rules** (`agent/system_prompt.md`). Every backend returns the same result: answer, tool calls, session id, usage or cost, receipts cited, and error. The web UI has a backend picker.
 
+```bash
+python -m alspine.agent "Does W13 need artificial lift?"                          # Claude Code (default)
+python -m alspine.agent --backend gemini "What is wrong with W04?"                 # Gemini CLI
+python -m alspine.agent --backend antigravity --model <id> "Rank the fleet by risk" # Antigravity CLI (agy)
+python -m alspine.agent --backend gemini --resume <session_id> "and at 70% WC?"
+python -m alspine.agent --backend gemini --show-command "..."                       # print the exact command
+ALSPINE_AGENT=gemini python -m alspine.agent "..."                                  # default backend via env
 ```
-claude -p <prompt> --mcp-config .mcp.json --strict-mcp-config --allowedTools mcp__alspine --tools "" \
-       --append-system-prompt <agent/system_prompt.md> --output-format stream-json --verbose [--resume id] [--model m]
-```
 
-Built-in tools are switched off, so the agent can only reach the AL-Spine tools. It returns the answer, the tool calls it made, the receipts it cited, the session id (so follow-up questions keep context) and the cost.
+| | Claude Code | Gemini CLI | Antigravity CLI |
+|---|---|---|---|
+| Install | `npm i -g @anthropic-ai/claude-code` | `npm i -g @google/gemini-cli` | Antigravity CLI (`agy`), see Google's docs |
+| Sign-in | `claude` login | `GEMINI_API_KEY` or `gemini` login | run `agy` once interactively |
+| MCP config | `.mcp.json` via `--mcp-config --strict-mcp-config` | `.gemini/settings.json` + `--allowed-mcp-server-names alspine` | `.agents/mcp_config.json` (or `agy mcp add`) |
+| Built-in tools | off (`--tools ""`, `--allowedTools mcp__alspine`) | off (`"tools": {"core": []}`) | cannot be switched off: shell runs `--sandbox`, and the rules restrict it to AL-Spine tools |
+| Approvals | only AL-Spine tools allowed | `--approval-mode yolo` (only AL-Spine tools exist) | `--dangerously-skip-permissions` |
+| Rules | `--append-system-prompt` | prepended to the first turn | prepended to the first turn |
+| Output | `--output-format stream-json` | `-o stream-json` (`init`, `message`, `tool_use`, `result`) | `--output-format stream-json` (`step_update`, `result`) |
+| Follow-up | `--resume <session_id>` | `--resume <session_id>` | `--conversation <conversation_id>` |
+| Binary override | `CLAUDE_BIN` | `GEMINI_BIN` | `AGY_BIN` |
 
-The rules in `agent/system_prompt.md` say:
+Older `agy` builds print nothing when stdout is not a terminal. The runner detects an empty run and retries under a pseudo-terminal.
+
+`tests/test_agent_backends.py` checks the command lines and stream parsing for all three backends, using stand-in CLIs in `tests/fake_cli/` that emit each tool's stream-json events.
+
+The rules say:
 - every number must come from a tool output, with its receipt ID;
 - derived inputs must be listed;
 - answers are advisory only, and setpoints are never changed;
 - infeasible what-ifs are refused, and the nearest feasible option is offered.
 
-> If the CLI's default model reports *out of usage credits*, pass `--model sonnet` or `--model haiku`. You can also choose the model from the dropdown in the web UI.
+> If Claude Code's default model reports *out of usage credits*, pass `--model sonnet` or `--model haiku`.
 
 ## MCP tools (27)
 

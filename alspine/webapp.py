@@ -85,7 +85,14 @@ def call_tool(name: str, args: dict = Body(default={})):
     return f(**args)
 
 
+@app.get("/api/agent/backends")
+def agent_backends():
+    from . import agent as A
+    return A.backends_info()
+
+
 @app.post("/api/agent")
 def agent(payload: dict = Body(...)):
     from . import agent as A
-    return A.ask(payload["prompt"], resume=payload.get("session_id"), model=payload.get("model"))
+    return A.ask(payload["prompt"], resume=payload.get("session_id"), model=payload.get("model"),
+                 backend=payload.get("backend") or "claude")

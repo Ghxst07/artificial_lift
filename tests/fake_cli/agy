@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""Stand-in for the Antigravity CLI (agy): stream-json step_update/result events.
+Like early agy builds, it prints nothing unless stdout is a TTY when FAKE_AGY_TTY_ONLY=1."""
+import json, os, sys
+a = sys.argv
+assert "--dangerously-skip-permissions" in a and "stream-json" in a, a
+if os.environ.get("FAKE_AGY_TTY_ONLY") == "1" and not sys.stdout.isatty():
+    sys.exit(0)
+cid = a[a.index("--conversation") + 1] if "--conversation" in a else "conv-42"
+e = lambda **k: print(json.dumps(k), flush=True)
+for state in ("PENDING", "ACTIVE", "DONE"):   # agy re-emits the same step as its state changes
+    e(event="step_update", step_update={"conversation_id": cid, "step_index": 1, "state": state, "step_type": "tool_call",
+                                        "tool_name": "alspine/fleet_risk"})
+e(event="step_update", step_update={"conversation_id": cid, "step_index": 2, "state": "ACTIVE", "step_type": "agent_response",
+                                    "text_delta": "W04 is first by oil at risk"})
+e(event="result", result={"conversation_id": cid, "status": "success", "response": "W04 is first by oil at risk (R-def456).",
+                          "num_turns": 2, "usage": {"total_tokens": 900}})

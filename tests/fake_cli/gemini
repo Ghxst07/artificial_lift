@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Stand-in for the Gemini CLI: emits its stream-json event schema (init/message/tool_use/tool_result/result)."""
+import json, sys
+a = sys.argv
+assert "--allowed-mcp-server-names" in a and "--output-format" in a and "stream-json" in a, a
+sid = a[a.index("--resume") + 1] if "--resume" in a else "3f0c9a52-0000-4000-8000-000000000001"
+e = lambda **k: print(json.dumps(k), flush=True)
+e(type="init", session_id=sid, model="gemini-test")
+e(type="message", role="user", content=a[a.index("-p") + 1])
+e(type="tool_use", tool_name="mcp_alspine_diagnose", tool_id="t1", parameters={"well": "W04"})
+e(type="tool_result", tool_id="t1", status="success", output="{...}")
+e(type="message", role="assistant", content="W04 has tripped ", delta=True)
+e(type="message", role="assistant", content="(receipt R-abc123).", delta=True)
+e(type="result", status="success", stats={"total_tokens": 1234})

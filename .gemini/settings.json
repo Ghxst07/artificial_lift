@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "alspine": {
+      "command": "python",
+      "args": ["-m", "alspine.mcp_server"],
+      "env": {"PYTHONPATH": "."},
+      "trust": true,
+      "timeout": 600000
+    }
+  },
+  "tools": {"core": []}
+}

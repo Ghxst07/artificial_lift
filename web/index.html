@@ -55,11 +55,11 @@ svg text{fill:var(--text-secondary);font-size:10px}
   <section class="col" id="mid"></section>
   <section class="col">
     <div class="card" style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:420px">
-      <h3>Agent <span class="note">Claude Code (headless) · tools = AL-Spine MCP server · numbers only from tools, with receipts</span></h3>
+      <h3>Agent <span class="note" id="agentnote">headless CLI · tools = AL-Spine MCP server · numbers only from tools, with receipts</span></h3>
       <div class="quick" id="quick"></div>
       <div id="chat"></div>
       <div class="chatbox"><input id="q" placeholder="Ask the agent…  e.g. compare gas lift vs ESP at 60% WC" onkeydown="if(event.key==='Enter')send()">
-        <select id="model"><option value="">default model</option><option>sonnet</option><option>haiku</option><option>opus</option></select>
+        <select id="backend" title="agent CLI" onchange="pickBackend()"></select><input id="model" list="models" placeholder="model (optional)" style="width:130px"><datalist id="models"></datalist>
         <button onclick="send()">Ask</button></div>
     </div>
     <div class="card"><h3>Fleet risk <span class="note">ranked by oil at risk = oil rate × alert score</span></h3><div id="fleet">loading…</div></div>
@@ -68,7 +68,7 @@ svg text{fill:var(--text-secondary);font-size:10px}
 <div class="tip" id="tip"></div>
 </div>
 <script>
-let MODE=1, SESSION=null, WELLS=[];
+let MODE=1, SESSION=null, WELLS=[], BACKENDS=[];
 const $=id=>document.getElementById(id);
 const css=v=>getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(v).trim();
 const fmt=(v,d=0)=>v==null||isNaN(v)?'–':Number(v).toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:0});
@@ -145,7 +145,7 @@ const rc=r=>r?`<span class="note">receipt ${r}</span>`:'';
 // ---------- data loading ----------
 let LAST={};
 async function j(u,o){const r=await fetch(u,o);if(!r.ok)throw new Error(await r.text());return r.json()}
-async function init(){const w=await j('/api/wells');WELLS=w.wells;$('well').innerHTML=WELLS.map(x=>`<option value="${x.well}">${x.well} · ${x.lift}</option>`).join('');$('well').value='W13';$('well').onchange=()=>{load();quick()};load();loadFleet();quick()}
+async function init(){const w=await j('/api/wells');WELLS=w.wells;$('well').innerHTML=WELLS.map(x=>`<option value="${x.well}">${x.well} · ${x.lift}</option>`).join('');$('well').value='W13';$('well').onchange=()=>{load();quick()};load();loadFleet();quick();loadBackends()}
 function setMode(m){MODE=m;$('m1b').classList.toggle('on',m===1);$('m2b').classList.toggle('on',m===2);
   const w=WELLS.find(x=>x.well===$('well').value);if(m===1&&w&&w.lift!=='none')$('well').value='W13';if(m===2&&w&&w.lift==='none')$('well').value='W02';load();quick()}
 async function load(){$('left').innerHTML='<div class="card">running engine…</div>';$('mid').innerHTML='';
@@ -185,13 +185,16 @@ function renderM2(){const d=LAST;if(!d.diag)return;const g=d.diag,k=g.kpis,L=$('
 }
 
 // ---------- agent chat ----------
+async function loadBackends(){BACKENDS=await j('/api/agent/backends');$('backend').innerHTML=BACKENDS.map(b=>`<option value="${b.name}">${b.label}${b.installed?'':' (not installed)'}</option>`).join('');pickBackend()}
+function pickBackend(){const b=BACKENDS.find(x=>x.name===$('backend').value);if(!b)return;SESSION=null;$('models').innerHTML=b.models.map(m=>`<option value="${m}">`).join('');
+  $('agentnote').textContent=`${b.label} (headless) · tools = AL-Spine MCP server · numbers only from tools, with receipts`}
 function quick(){const w=$('well').value;const qs=MODE===1?[`Does ${w} need artificial lift, and which method do you recommend?`,`Compare gas lift vs ESP for ${w} at 60% water cut`,`What single input would change the recommendation for ${w}?`,`Run an offset analysis for ${w}`]
  :[`What is wrong with ${w} and what should we do?`,({esp:`What happens to ${w} if we set the ESP to 55 Hz?`,srp:`What if ${w} runs at 6 SPM instead?`,gas_lift:`How should we allocate 3000 Mscf/d of lift gas across the gas-lift wells?`,pcp:`How fast is ${w}'s elastomer wearing and when should we intervene?`}[(WELLS.find(x=>x.well===w)||{}).lift]||`Forecast ${w}'s decline for the next year`),`Which wells have the highest oil at risk?`,`Show the trend of ${w}'s key signals and explain them`];
  $('quick').innerHTML=qs.map(q=>`<button onclick="$('q').value=this.textContent;send()">${q}</button>`).join('')}
 async function send(){const q=$('q').value.trim();if(!q)return;$('q').value='';const c=$('chat');c.innerHTML+=`<div class="msg u">${q}</div>`;const pend=document.createElement('div');pend.className='msg a';pend.textContent='thinking… (Claude Code headless calling AL-Spine tools)';c.appendChild(pend);c.scrollTop=1e9;
-  try{const r=await j('/api/agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:q,session_id:SESSION,model:$('model').value||null})});
+  try{const r=await j('/api/agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:q,session_id:SESSION,model:$('model').value||null,backend:$('backend').value})});
     SESSION=r.session_id||SESSION;pend.innerHTML='';pend.textContent=r.error&&!r.answer?('agent error: '+r.error):r.answer;
-    const t=document.createElement('div');t.className='tools';t.textContent=`tools: ${r.tool_calls.map(x=>x.tool).join(', ')||'none'} · receipts: ${r.receipts_cited.join(', ')||'none'}${r.cost_usd?` · $${r.cost_usd.toFixed(4)}`:''}`;pend.appendChild(t)}
+    const t=document.createElement('div');t.className='tools';t.textContent=`${r.backend} · tools: ${r.tool_calls.map(x=>x.tool).join(', ')||'none'} · receipts: ${r.receipts_cited.join(', ')||'none'}${r.cost_usd?` · $${r.cost_usd.toFixed(4)}`:''}`;pend.appendChild(t)}
   catch(e){pend.textContent='error: '+e.message}c.scrollTop=1e9}
 init();
 </script>
